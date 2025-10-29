@@ -1,0 +1,449 @@
+@font-face{
+  src:url(./Fonts/HelveticaNowDisplay-Medium_2wEhlmo-TD_wsqqEEwmJC.woff2);
+  font-family: hell;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Suisse Intl';
+
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+    /* background-color: rgb(6, 2, 2); */
+     /* padding-top: 80px; */
+     color: #000000;
+
+}
+
+/* Navbar */
+    header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      background-color: black;
+    }
+
+    
+    /* Logo */
+    /* .logo {
+    display: flex;
+    flex-direction: column;
+    font-size: 22px;
+    object-fit: contain;
+    height: 100px;
+    width: 100px;
+    } */
+
+
+    /* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;   /* keeps header slim */
+  margin-right: 20px;
+}
+
+.logo img {
+  max-width: 100%;
+  max-height: 70px;
+  object-fit: contain;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover effect */
+.logo img:hover {
+  transform: scale(1.1);        /* slight zoom */
+  filter: drop-shadow(1px 1px 15px #dad9d9); /* glowing effect */
+}
+
+
+
+        /* Search bar */
+    .search-bar {
+      flex: 1;
+      margin: 0 20px;
+      position: relative;
+      color: #000000;
+    }
+
+
+
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 40px 10px 40px;
+      border: none;
+      border-radius: 25px;
+      background: #cbcaca;
+      font-size: 18px;
+      outline: none;
+      opacity: 0.8;
+    }
+    .search-bar i {
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: 900;
+      color: #000000;
+    }
+
+        /* Nav links */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 14px;
+    }
+    nav div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 20px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #fff;
+
+    }
+    nav div i {
+      font-size: 20px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    header{
+        background: transparent;
+        /* background-color: #000000; */
+    }
+
+    .category{
+        font-size: 1.2rem;
+        font-weight: 500;
+        padding: 1px 8px;
+        border-radius: 5px;
+        background: transparent;
+        color: #010101;
+    }
+
+    .category option{
+        background-color: #f3f3f3;
+    }
+
+.login-cart i{
+  color: black;
+}
+
+.login-cart {
+  color: black;
+}
+
+
+
+/* .BikePhoto video{
+  width: 100%;
+  height: 100vh; 
+  object-fit: cover;
+  z-index: -5;
+}
+ */
+
+section {
+  position: relative;
+  /* min-height: 100vh; */
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.BikePhoto video {
+  position: absolute;   /* video ko background me fix karna */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;    /* video stretch na ho, crop ho */
+  z-index: 1;           /* video dikhne ke liye */
+  opacity: 0.66;      /* thoda transparent */
+}
+
+/* section.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+} */
+
+
+
+/* .hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgb(0, 0, 0);
+  text-align: center;
+  z-index: 2;           
+} */
+
+
+/* .hero-text h1{
+    font-size: 3.2rem;
+    font-weight: 800;
+    position: relative;
+} */
+
+/* 
+.hero-text h1::before {
+  font-size: 3rem;
+  font-weight: 900;
+
+  content: "MOTONODES";
+  position: absolute;
+  color: rgb(41, 41, 41);
+  top: -1px;
+  left: -2px;
+  right: 4.5px;
+  -webkit-text-stroke: 2px rgb(61, 61, 61);
+  z-index: -1;
+
+} */
+
+/* .hero-text h2{
+  font-size: 2.5rem;
+  margin-top: 22px;
+  font-weight: 700;
+  text-shadow: 1px 1px 8px rgba(68, 60, 60, 0.7);
+} */
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgb(0, 0, 0);
+  text-align: center;
+  z-index: 2;           
+}
+
+.hero-text .button{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* color: rgb(0, 0, 0); */
+  text-align: center;
+  z-index: 2;
+  padding: 10px 18px ;
+  font-size: 20px;
+  /* font-size: 50px; */
+  margin-top: 190px;
+  font-weight: 700;
+  font-family: hell;
+  border-radius: 10px;
+  border: 3px solid #000000;
+  background-color: #393838;
+  color: #f1f5ff;
+}
+
+
+.hero-text h1{
+  font-size: 100px;
+  font-weight: bold;
+  font-family: Averta CY w10;
+  letter-spacing: 5px;
+  background-size: cover;
+  /* background: url(/all_brand.mp4); */
+  background: url(https://img.freepik.com/premium-vector/black-metal-technology-background_109181-104.jpg?semt=ais_hybrid&w=740&q=80);
+  background-clip: text;
+  color: transparent;
+  /* position: relative; */
+    /* filter: blur(9px); */
+
+
+}
+
+.hero-text .blur{
+  position: absolute;
+  filter: blur(200px);
+  background: url(https://lh3.googleusercontent.com/rd-gg-dl/ABS2GSlO1PB8St8v_izSPOSdtfqkObyrgCPIjC3rskwOrkotRcJ8alQT6TZ9Rm7UIqduKzZL44EYDffiri4oBE7aR4PQDrUxe6V07claVrr5VJrOMS-KA5O-cNE5fdVoeco1aj99wPXcNOflYVgRCU7gx51Guj3zhmi0a8anUKspmsqdlFETj628-wPAn4POYxvN4IAxYPCpkKP5QtzU4dZPHr9fpjYR87wqZpNHdMtmiMeZ-BJPfFbC4LKKV7SWFexPSOe5rCA35L4Uy1hzadwFzKD1RGn9SjgQNKhzrrNdoGJ0G3L1-uZW6nJgboFnvUhEO1v2kYssILE0A2klc2UxYQWWqoilmoFzzVStEVaU1nVPVn4kLiUXLjnruzGhRpxV2lRZx_f2uH7cDo-xqCOmIZV7Bah_02lEmZZvB2uW1RvCASJXmnXYXtELOcLv_a2xrHmWy5PLZ6zdEEFchSGrZsrsPKKGSM1Mpjb-e77FAo25yXG6PoVKLeR8YAzWOUdrK84l_j38crEqWN1uDTjWlIFkmH_pult38mI-dD5y5UKN3qgWYlPknkIquwa3IEO-Utzq5IdUB4tI8dwRJ1psA6aoejkbDB3NXcnBdY6nICSe9JQvH30aCvgaBeOIS-0X0FKfhMFy2aQlfMXumzSDlBw9w7gjWcGxHiXav5KqdY4WnUg_9MkOOJcOSoDTkQOYlKPAj6o_bHruXJ6HfHLvvVtbOMG4G0Fu3sYsb_Wd0OtD-ATO6dQGmA7T4wG36IH4tjttlKZwUYUWrWbcx8tT4AD7BTO1wuiil4d1fJfpDTwyXI1DjgNwIIjOklNGfv32wcCiEYOp1YDIrBPQuwuWDq88L6u11fUvsmyw9bJLJ2qCYFh_6ajIcCyX-PWrQ1r6RO1q9T4fCqVx1NXGQyGlo9UQO79voEgs0xUsGzrIMBCE6_nluamB64Ysk2OBBk96jmYRJyNbt85rdh7KraLFhVwEOcj7FvaRWMe4WJdcIxIV1A6qY3mNOqjvQVdrFG8NkvNS8qhtwah4bURqzmurc0YCqssCTzdFtNklkZAbxD9h_MR2KkSK3vCVJwqVpv75x1A96XNNV1BKuI2iKKxUgBiz2ExWe5CfjQb0w8kOPlB9ZMc1zOAeEJZXdvi_U5WiqELzWpwBClbc_Fg0uDvtKA7npWaSdEnNK0qTwkJH0P7Cncpt-myzy7kgLGrfZ-Ig-rkc=s1024-rj);
+
+}
+
+
+.hero-text h2{
+  font-size: 50px;
+  margin-top: 22px;
+  font-weight: 700;
+  font-family: hell;
+}
+
+video::-webkit-media-controls {
+    display: none !important;
+}
+
+
+
+.allbrands{   
+margin: 0 auto; /* top and bottom balanced spacing */
+padding: 40px 0;
+max-width: 1280px;
+/* min-height: 10vh; */
+/* margin: auto; */
+display: flex;
+justify-content: space-between; /* equal spacing */
+align-items: center;            
+/* flex-wrap: wrap;               */
+gap: 35px;
+} 
+
+ 
+
+.brands{
+    flex-basis: 16.6%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    /* margin-bottom: 10px;  */
+}
+
+.brands img{
+    width: 100%;
+    height: 100px;        
+    object-fit: contain;  
+    padding: 10px;
+    border: 1.5px solid rgb(68, 68, 68);
+    background: #fff;     
+    border-radius: 10px;        
+}
+
+
+
+.brands:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 25px rgba(187, 156, 124, 0.7);
+    }
+
+
+.headingRow h1{
+    font-size: 25px;
+    font-weight: 970;
+    /* margin: 20px 0; */
+}
+
+
+
+/* productsection */
+.productsection{
+  max-width: 1280px;
+  margin: auto;
+}
+
+
+
+.productrow{
+  width: 100%;
+  margin: 30px 0px ;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.productitems{
+  flex-basis: 12.9%;
+  /* padding: 10px; */
+  border: 1px solid #141414;
+  height: auto;
+  /* display: flex; */
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 5px 2px rgba(132, 128, 128, 0.2), 0px 6px 5px 0px rgba(0, 0, 0, 0.19);
+}
+
+.productimage{
+    text-align: center;
+    padding: 20px;
+    /* display: flex; */
+}
+
+.productimage img{
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  /* border-radius: 10px; */
+}
+
+
+.productContent h3{
+  font-size: 15px;
+  font-weight: 400;
+  margin-bottom: 8px;
+  text-align: center;
+  /* background-color: aqua; */
+
+}
+
+
+/* Scooty section */
+.ScootyPhoto {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+
+    .ScootyPhoto img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .AllReveiws{
+    max-width: 1280px;
+    margin:auto;
+    display: flex;
+    justify-content: space-between; /* equal spacing */
+    align-items: center;            /* center vertically */
+    flex-wrap: nowrap;              /* keep in one line */
+    gap: 35px;
+    }
+
+    .CustomerReview {
+        /* justify-content: center; */
+        /* align-items: center; */
+        text-align: center;
+        color: #f1f5ff;
+    }
+
+    .Reviews{
+    border: 2px solid rgb(92, 91, 91);
+    border-radius: 10px;
+    flex-basis: 16.6%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 80px;
+    margin-bottom: 80px;
+    text-align: center;
+    color: #f1f5ff;
+    }
+
+    .Reviews:hover{    
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 0 25px rgba(187, 156, 124, 0.7);
+    }

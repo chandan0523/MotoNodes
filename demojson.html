@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bike Spare Parts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+    }
+
+    h1, h2 {
+      margin-top: 20px;
+    }
+
+    .btn {
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .container {
+      margin-top: 20px;
+    }
+
+    .part {
+      background: white;
+      margin: 8px auto;
+      padding: 10px;
+      width: 200px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>Bike Spare Parts</h1>
+  <div id="app" class="container"></div>
+
+  <script>
+    // 🔹 JSON data inside the same file
+    const data = {
+      "Hero": {
+        "bikes": {
+          "Splendor": ["Engine Parts", "Rubber Items", "Plastic Items"],
+          "HF Deluxe": ["Engine Parts", "Tyres", "Electricals"]
+        }
+      },
+      "Honda": {
+        "bikes": {
+          "Shine": ["Engine Parts", "Body Parts", "Accessories"],
+          "Unicorn": ["Engine Parts", "Rubber Items", "Brakes"]
+        }
+      }
+    };
+
+    let currentBrand = null;
+    let currentBike = null;
+
+    function showBrands() {
+      const app = document.getElementById("app");
+      app.innerHTML = "<h2>Select Brand</h2>";
+
+      Object.keys(data).forEach(brand => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = brand;
+        btn.onclick = () => showBikes(brand);
+        app.appendChild(btn);
+      });
+    }
+
+    function showBikes(brand) {
+      currentBrand = brand;
+      const app = document.getElementById("app");
+      app.innerHTML = `<h2>${brand} Bikes</h2>`;
+
+      Object.keys(data[brand].bikes).forEach(bike => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = bike;
+        btn.onclick = () => showParts(brand, bike);
+        app.appendChild(btn);
+      });
+
+      const backBtn = document.createElement("button");
+      backBtn.className = "btn";
+      backBtn.textContent = "⬅ Back to Brands";
+      backBtn.onclick = showBrands;
+      app.appendChild(backBtn);
+    }
+
+    function showParts(brand, bike) {
+      currentBike = bike;
+      const app = document.getElementById("app");
+      app.innerHTML = `<h2>${bike} Spare Parts</h2>`;
+
+      data[brand].bikes[bike].forEach(part => {
+        const div = document.createElement("div");
+        div.className = "part";
+        div.textContent = part;
+        app.appendChild(div);
+      });
+
+      const backBtn = document.createElement("button");
+      backBtn.className = "btn";
+      backBtn.textContent = "⬅ Back to Bikes";
+      backBtn.onclick = () => showBikes(brand);
+      app.appendChild(backBtn);
+    }
+
+    // 🔹 Load first screen
+    showBrands();
+  </script>
+</body>
+</html>
