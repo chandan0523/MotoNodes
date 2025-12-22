@@ -1,0 +1,135 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: details;
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+    background: url(https://i.pinimg.com/1200x/ed/47/ea/ed47eaaede2b224c1e33e658b21d98ff.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+@font-face {
+    font-family: details;
+    src: url(/Fonts/AvertaCY-Regular.woff2);
+}
+
+
+section{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+    
+}
+
+
+/* Card / frosted glass container */
+.form-container {
+  width: 440px;               /* desktop width */
+  max-width: 94%;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px) saturate(170%);
+  border-radius: 12px;
+  padding: 28px 28px 30px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form h1 {
+  font-size: 31px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+
+/* Each input-box holds an input and a floating label */
+.input-box {
+  position: relative;
+  margin-bottom: 30px;          /* spacing between fields */
+}
+
+
+/* Focus state */
+.input-box input:focus {
+  box-shadow: 0 6px 20px rgba(3,169,244,0.12);
+  border-color: rgba(0, 255, 81, 0.85);
+  transform: translateY(-1px);
+}
+
+
+.input-box input {
+  width: 100%;
+  height: 45px;                /* increased height as requested */
+  padding: 12px 14px 10px 10px;
+  background: linear-gradient(rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 3px solid rgba(216, 206, 206, 0.836);
+  border-radius: 8px;
+  outline: none;
+  color: #ffffff;
+  font-size: 18px;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+
+
+.input-box label{
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    padding: 0px 5px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+    /* transform: translateY(-100px); */
+    transition: 0.4s;
+}
+
+
+
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label{
+    top: 0px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    /* background-color: #787c7c; */
+    transform: translateY(-22px);
+}
+
+
+
+
+button{
+    width: 100%;
+    height: 50px;
+    border: none;
+    outline: none;
+    background: #03a9f4;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+button:hover{
+    background: #bfbebe;
+    color: #000;
+    transition: 0.3s;
+    transform: translateY(-2px);
+}

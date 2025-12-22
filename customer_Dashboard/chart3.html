@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Charts (Frontend Only)</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    /* Minimal layout to show two charts side-by-side */
+    body { font-family: Inter, system-ui, Arial; margin: 24px; background:#f6f8fa; color:#111; }
+    .container { max-width: 1100px; margin: 0 auto; display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+    .card { background:#fff; padding:18px; border-radius:10px; box-shadow:0 8px 22px rgba(0,0,0,0.06); }
+    .left { flex:0 0 58%; min-width:300px; }
+    .right { flex:0 0 38%; min-width:220px; }
+    h3 { margin:0 0 12px 0; font-size:18px; }
+    canvas { display:block; width:100% !important; height:320px !important; }
+    .small-canvas { height:180px !important; }
+    small.note { color:#666; display:block; margin-top:10px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LEFT: Bar chart (e.g., monthly totals) -->
+    <div class="card left">
+      <h3>Monthly Totals (Bar)</h3>
+      <canvas id="barChart"></canvas>
+      <small class="note">Data below is demo / random. Replace with your backend data (instructions below).</small>
+    </div>
+
+    <!-- RIGHT: Pie chart (e.g., parts breakdown) -->
+    <div class="card right">
+      <h3>Parts Breakdown (Pie)</h3>
+      <canvas id="pieChart" class="small-canvas"></canvas>
+      <small class="note">Pie updates when data changes. See comments in script for backend instructions.</small>
+    </div>
+  </div>
+
+  <script>
+  /************************************************************************
+   * Frontend-only Chart.js example
+   *
+   * - Creates two charts (bar + pie) and demonstrates how to update them.
+   * - All "backend" parts are marked and explained: either REST fetch or WebSocket.
+   * - When you later create backend, replace the demo data generation with fetch()
+   *   or socket.on(...) calls shown in the comment blocks below.
+   ************************************************************************/
+
+  // ---------- Utility helpers ----------
+  function randInt(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+  // ---------- Demo data generators (for visual testing now) ----------
+  function demoMonthlyData(){
+    const labels = ['Jan','Feb','Mar','Apr','May'];
+    const values = labels.map(()=> randInt(200, 1800));
+    return { labels, values };
+  }
+
+  function demoPartsData(){
+    const labels = ['Brake Pad','Engine Oil','Chain'];
+    const values = labels.map(()=> randInt(100, 1500));
+    return { labels, values };
+  }
+
+  // ---------- Create Bar Chart ----------
+  const barCtx = document.getElementById('barChart').getContext('2d');
+  const initialBar = demoMonthlyData(); // demo initial data
+  const barConfig = {
+    type: 'bar',
+    data: {
+      labels: initialBar.labels,
+      datasets: [{
+        label: 'Total (₹)',
+        data: initialBar.values,
+        backgroundColor: '#7c4dff',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true } }
+    }
+  };
+  const barChart = new Chart(barCtx, barConfig);
+
+  // ---------- Create Pie Chart ----------
+  const pieCtx = document.getElementById('pieChart').getContext('2d');
+  const initialPie = demoPartsData(); // demo initial data
+  const pieConfig = {
+    type: 'pie',
+    data: {
+      labels: initialPie.labels,
+      datasets: [{
+        data: initialPie.values,
+        backgroundColor: ['#5b6cf6','#11bfae','#f5a623'],
+        borderColor: '#fff',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' }
+      }
+    }
+  };
+  const pieChart = new Chart(pieCtx, pieConfig);
+
+  // ---------- Update function used both for demo and when backend pushes ----------
+  function applyServerData(payload){
+    // payload format expected:
+    // { monthly: { labels: [...], values: [...] }, parts: { labels: [...], values: [...] } }
+    if(payload.monthly){
+      // replace labels+data for bar chart
+      barChart.data.labels = payload.monthly.labels;
+      barChart.data.datasets[0].data = payload.monthly.values;
+      barChart.update(); // Chart.js will animate the change
+    }
+    if(payload.parts){
+      pieChart.data.labels = payload.parts.labels;
+      pieChart.data.datasets[0].data = payload.parts.values;
+      pieChart.update();
+    }
+  }
+
+  /* ----------------------------------------------------------
+   DEMO: simulate backend updates every 5 seconds (remove in prod)
+   ----------------------------------------------------------- */
+  setInterval(()=>{
+    const payload = {
+      monthly: demoMonthlyData(),
+      parts: demoPartsData()
+    };
+    applyServerData(payload);
+  }, 5000);
+
+</script>
+
+
+  </script>
+</body>
+</html>

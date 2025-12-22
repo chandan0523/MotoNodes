@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chat Template</title>
+
+<style>
+  /* ====== Theme variables (easy to tweak) ====== */
+  :root{
+    --bg: #0f1720;            /* screen background (dark) */
+    --chat-bg: #0b1217;       /* main chat wallpaper color */
+    --card: #11161a;          /* header / bars */
+    --accent: #18a06e;        /* green mic/send */
+    --muted: #98a0a6;         /* lighter text */
+    --bubble-other: #1f2b2f;  /* incoming message bubble */
+    --bubble-me: #2b4b4b;     /* outgoing bubble */
+    --info-bg: rgba(255,207,131,0.08); /* yellowish info box bg */
+    --glass: rgba(255,255,255,0.03);   /* translucent UI elements */
+    --font-sans: "Helvetica Neue", Arial, sans-serif;
+    --phone-width: 380px;     /* visible phone width */
+    --phone-height: 780px;    /* visible phone height */
+  }
+
+  /* ====== Page reset ====== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html,body { height: 100%; background: #222; display:flex; align-items:center; justify-content:center; font-family: var(--font-sans); }
+
+  /* ====== Phone frame (visual) ====== */
+  .phone {
+    width: var(--phone-width);
+    height: var(--phone-height);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    background: linear-gradient(180deg,var(--bg), #0b0f13 70%);
+    border: 8px solid #0b0f12;
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* header / messages / input */
+  }
+
+  /* ====== Header ====== */
+  .topbar{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    padding: 12px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color: #e6eef0;
+  }
+
+  /* back button & avatar */
+  .topbar .left {
+    display:flex; align-items:center; gap:10px; width: 100%;
+  }
+  .btn-back{
+    width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background: transparent; border: none; color: #cfe6df; font-size:18px; cursor:pointer;
+  }
+  .avatar {
+    width:38px; height:38px; border-radius:50%; overflow:hidden; flex-shrink:0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* contact info */
+  .contact {
+    display:flex; flex-direction:column; justify-content:center;
+    gap:2px; flex:1;
+  }
+  .contact .name{ font-weight:600; font-size:15px; color:#f5fbf8; }
+  .contact .time{ font-size:12px; color:var(--muted); }
+
+  /* icons on right */
+  .actions { display:flex; gap:8px; align-items:center; }
+  .action-btn { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#e7efee; background: transparent; border:none; cursor:pointer; font-size:16px; }
+
+  /* ====== Info box (centered message about encryption) ====== */
+  .info-box {
+    background: var(--info-bg);
+    color: #e6ce7f;
+    margin: 10px auto;
+    padding: 10px 14px;
+    border-radius: 8px;
+    width: 82%;
+    text-align:center;
+    font-size:13px;
+    line-height:1.2;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  }
+
+  /* ====== Message area (wallpaper) ====== */
+  .messages {
+    background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.01) 0, transparent 10%),
+                      linear-gradient(180deg, rgba(0,0,0,0.02), transparent 50%);
+    background-color: var(--chat-bg);
+    padding: 16px 12px;
+    overflow-y: auto;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  /* day divider or unread badge */
+  .divider {
+    align-self:center;
+    background: rgba(255,255,255,0.06);
+    color: #d6e2df;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:13px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  }
+
+  /* ====== Single message bubble styles ====== */
+  .msg {
+    max-width: 72%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    color: #eef6f4;
+    font-size: 14px;
+    line-height:1.25;
+    position: relative;
+    word-wrap: break-word;
+  }
+  /* incoming (left) */
+  .msg.in {
+    background: var(--bubble-other);
+    align-self: flex-start;
+    border-top-left-radius: 6px;
+  }
+  /* outgoing (right) */
+  .msg.out {
+    background: var(--bubble-me);
+    align-self: flex-end;
+    border-top-right-radius: 6px;
+  }
+
+  /* small timestamp inside message */
+  .msg .ts{
+    display:block; font-size:11px; color: var(--muted); margin-top:8px; opacity:0.9;
+    text-align: right;
+  }
+
+  /* unread count chip */
+  .unread-chip {
+    align-self:center;
+    background: #2f3b3b;
+    color: #f7f7f7;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight:600;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    margin-top:4px;
+  }
+
+  /* ====== Input bar (bottom) ====== */
+  .composer {
+    padding: 10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    display:flex; gap:10px; align-items:center;
+  }
+
+  /* message text input style (looks like WhatsApp) */
+  .input {
+    flex:1;
+    background: var(--glass);
+    padding: 12px 14px;
+    border-radius: 26px;
+    display:flex; gap:10px; align-items:center;
+  }
+  .input input{
+    background: transparent; border: none; outline: none; color:#e7efee; font-size:15px; flex:1;
+  }
+  .input .icon { opacity:0.9; font-size:18px; color:var(--muted); }
+
+  /* mic floating button (circular, above input) */
+  .mic {
+    width:52px; height:52px; border-radius:50%; background: linear-gradient(180deg,var(--accent), #0a7a50);
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:20px;
+    box-shadow: 0 10px 30px rgba(24,160,110,0.25);
+  }
+
+  /* ====== scrollbar cosmetic for message area ====== */
+  .messages::-webkit-scrollbar{ width:8px; }
+  .messages::-webkit-scrollbar-thumb{ background: rgba(255,255,255,0.04); border-radius:8px; }
+
+  /* small responsive tweaks */
+  @media (max-width:420px){
+    :root{ --phone-width: 360px; --phone-height:740px; }
+  }
+
+</style>
+</head>
+<body>
+
+  <!--
+    .phone = device viewport container
+    header / messages / composer are the 3 main rows
+  -->
+  <div class="phone" role="application" aria-label="chat preview">
+
+    <!-- ===== HEADER ===== -->
+    <div class="topbar" role="banner">
+      <div class="left">
+        <!-- back button (use an icon or text) -->
+        <button class="btn-back" aria-label="Back">&larr;</button>
+
+        <!-- profile picture -->
+        <div class="avatar" aria-hidden="true">
+          <!-- placeholder image; swap URL as needed -->
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop" alt="profile">
+        </div>
+
+        <!-- name + last seen/time -->
+        <div class="contact">
+          <div class="name">Fernando</div>
+          <div class="time">7:31 p. m.</div>
+        </div>
+      </div>
+
+      <!-- right-side action icons (video / call / menu) -->
+      <div class="actions" aria-hidden="true">
+        <button class="action-btn" title="Video">&#128250;</button>
+        <button class="action-btn" title="Call">&#128222;</button>
+        <button class="action-btn" title="Menu">&#x22EE;</button>
+      </div>
+    </div>
+
+    <!-- ===== MESSAGES (scrollable) ===== -->
+    <div class="messages" role="log" aria-live="polite">
+
+      <!-- informational encryption box -->
+      <div class="info-box">
+        🔒 Los mensajes y las llamadas están cifrados de extremo a extremo. Nadie fuera de este chat, ni siquiera WhatsApp, puede leerlos ni escucharlos.
+      </div>
+
+      <!-- unread messages chip -->
+      <div class="unread-chip">1 mensaje no leído</div>
+
+      <!-- day divider -->
+      <div class="divider">Hoy</div>
+
+      <!-- incoming message (left) -->
+      <div class="msg in">
+        Como estás bb
+        <span class="ts">7:31 p. m.</span>
+      </div>
+
+      <!-- (optional) outgoing message example -->
+      <!--
+      <div class="msg out">
+        Bien! ¿Y tú?
+        <span class="ts">7:32 p. m.</span>
+      </div>
+      -->
+
+    </div>
+
+    <!-- ===== INPUT / COMPOSER (bottom) ===== -->
+    <div class="composer" role="region" aria-label="Message composer">
+      <div class="input" aria-hidden="false">
+        <span class="icon">😊</span>
+        <input type="text" placeholder="Mensaje" aria-label="Type a message">
+        <span class="icon">📎</span>
+        <span class="icon">📷</span>
+      </div>
+
+      <!-- mic button -->
+      <button class="mic" aria-label="Record voice message">🎤</button>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bar Graph Inside Rectangle</title>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  :root{
+    --card-bg: #ffffff;
+    --page-bg: #f3f6fb;
+    --accent: #6b3be8;
+    --accent-soft: rgba(107,59,232,0.14);
+    --muted: #6c6c77;
+    --shadow: 0 14px 38px rgba(0,0,0,0.08);
+    --radius: 14px;
+    font-family: Inter, Arial, sans-serif;
+  }
+
+  body{
+    margin:0;
+    background:var(--page-bg);
+    display:flex;
+    justify-content:center;
+    padding:26px;
+  }
+
+  /* ===== Rectangle card wrapper ===== */
+  .rect-card{
+    width: 900px;
+    max-width: 96%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    display:flex;
+    flex-direction: column;
+    gap:14px;
+  }
+
+  .card-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .card-head h3{
+    margin:0;
+    font-size:18px;
+    color:#222;
+    font-weight:600;
+  }
+
+  .card-head .sub{
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  /* chart area rectangle */
+  .chart-area{
+    width:100%;
+    height:420px;    /* change height easily */
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(107,59,232,0.03), transparent);
+    padding:14px;
+    box-sizing:border-box;
+  }
+
+  canvas{
+    width:100% !important;
+    height:100% !important;
+  }
+
+  .meta{
+    font-size:13px;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="rect-card">
+  
+  <!-- HEADER -->
+  <div class="card-head">
+    <h3>Monthly Spending (Bar Graph)</h3>
+    <div class="sub">Auto-updating</div>
+  </div>
+
+  <!-- RECTANGLE CHART BOX -->
+  <div class="chart-area">
+    <canvas id="barChart"></canvas>
+  </div>
+
+  <div class="meta">
+    Use <code>updateBarData(newArray)</code> to update the graph.
+    Example: <code>[{label:"Jan", value:1200}, ...]</code>
+  </div>
+
+</div>
+
+<script>
+/* ===========================================================
+   BAR GRAPH USING CHART.JS INSIDE RECTANGLE CARD
+   updateBarData(newArray) → Backend se data aaye to graph update
+   newArray format → [{label:"Jan", value:1200}, ...]
+   =========================================================== */
+
+/* Initial demo data */
+let barSeries = [
+  { label: "Jan", value: 1200 },
+  { label: "Feb", value: 850 },
+  { label: "Mar", value: 1600 },
+  { label: "Apr", value: 520 },
+  { label: "May", value: 1800 },
+  { label: "Jun", value: 1450 }
+];
+
+/* Prepare labels & values */
+function buildBar(array){
+  return {
+    labels: array.map(d => d.label),
+    values: array.map(d => d.value)
+  };
+}
+
+const ctx = document.getElementById("barChart").getContext("2d");
+
+/* Chart.js config */
+const barConfig = {
+  type: "bar",
+  data: {
+    labels: [],
+    datasets: [{
+      label: "Spending",
+      data: [],
+      backgroundColor: "rgba(107,59,232,0.65)",
+      borderRadius: 8,
+      hoverBackgroundColor: "rgba(107,59,232,0.85)",
+      borderSkipped: false
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    responsive: true,
+    animation: { duration: 650, easing: "easeOutQuart" },
+    scales: {
+      x: {
+        ticks: { color: "#6b6b73" },
+        grid: { display:false }
+      },
+      y: {
+        beginAtZero: true,
+        ticks: {
+          color: "#6b6b73",
+          callback: v => "₹" + v
+        },
+        grid: { color: "rgba(0,0,0,0.08)" }
+      }
+    },
+    plugins: {
+      legend: { display:false },
+      tooltip: {
+        callbacks: {
+          label: ctx => "₹" + ctx.parsed.y
+        }
+      }
+    }
+  }
+};
+
+const barChart = new Chart(ctx, barConfig);
+
+/* Initial Render */
+(function init(){
+  const built = buildBar(barSeries);
+  barChart.data.labels = built.labels;
+  barChart.data.datasets[0].data = built.values;
+  barChart.update();
+})();
+
+/* ===========================================================
+   PUBLIC FUNCTION: updateBarData(newArray)
+   → Call this when backend gives new updated totals
+   =========================================================== */
+function updateBarData(newArray){
+  if(!Array.isArray(newArray)) return console.error("Array required!");
+
+  // Clean & rebuild
+  const built = buildBar(
+    newArray.map(d => ({ label: d.label, value: Number(d.value)||0 }))
+  );
+
+  barChart.data.labels = built.labels;
+  barChart.data.datasets[0].data = built.values;
+
+  barChart.update();
+}
+
+// Expose globally
+window.updateBarData = updateBarData;
+
+/* ===========================================================
+   DEMO AUTO UPDATE (remove in production)
+   shows how bars animate when values change
+   =========================================================== */
+setInterval(()=>{
+  const i = Math.floor(Math.random() * barSeries.length);
+  barSeries[i].value = Math.max(0, barSeries[i].value + Math.round((Math.random()-0.5)*500));
+  updateBarData(barSeries);
+}, 2500);
+</script>
+
+</body>
+</html>
