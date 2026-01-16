@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Dashboard</title>
+
+    <link rel="stylesheet" href="worker.css">
+
+</head>
+
+<body>
+
+<!-- ======================
+     HEADER
+======================= -->
+<header>
+    <h1>Worker Dashboard</h1>
+    <button class="logout">Logout</button>
+</header>
+
+      <!-- LEFT column (profile) -->
+      <div class="left">
+        <h1 class="profile-text">Profile</h1>
+
+        <div class="profile-container">
+
+           <div class="profile-ring">
+                <div class="profile-image">
+                    <img src="https://images.unsplash.com/photo-1761873177874-cb09e93778c8?auto=format&fit=crop&q=80&w=1170" alt="">
+                </div>
+           </div> 
+        
+           <div class="profile-ring-2">
+                <div class="profile-image">
+                    <img src="https://images.unsplash.com/photo-1535131305763-de82e28fd11e?auto=format&fit=crop&q=80&w=1170" alt="">
+                </div>
+
+           </div>
+          
+
+        </div>
+
+        <div class="information">
+          <h2 class="info">Customer_ID</h2>
+          <h2 class="info">Name</h2>
+          <h3 class="info">Vehicle_Name</h3>
+          <h3 class="info">Vehicle_Color</h3>
+          <h3 class="info">Phone_no.</h3>
+          <h3 class="info">Email_ID</h3>
+        </div>
+      </div>
+
+
+          <!-- SALARY SUMMARY -->
+    <div class="card">
+        <h2>Salary Summary</h2>
+        <p>Sep 2025</p>
+
+        <div class="salary-row">
+            <span>Base</span>
+            <span>₹18000</span>
+        </div>
+
+        <div class="salary-row">
+            <span>Bonuses</span>
+            <span>₹2500</span>
+        </div>
+
+        <div class="salary-row">
+            <span>Deductions</span>
+            <span>₹800</span>
+        </div>
+
+        <div class="salary-row salary-total">
+            <span>Total</span>
+            <span>₹19700</span>
+        </div>
+    </div>
+
+
+
+
+<!-- ======================
+     ASSIGNED JOBS
+======================= -->
+<div class="card">
+    <h2>Assigned Jobs</h2>
+    <p>Update job status as you progress</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Job ID</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Part</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>J-100</td>
+                <td>Arjun</td>
+                <td>Honda Shine</td>
+                <td>Brake Pad</td>
+                <td>
+                    <select>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>J-101</td>
+                <td>Meera</td>
+                <td>TVS Apache</td>
+                <td>Engine Oil</td>
+                <td>
+                    <select>
+                        <option>In Progress</option>
+                        <option>Pending</option>
+                        <option>Completed</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>J-102</td>
+                <td>Kabir</td>
+                <td>Yamaha FZ</td>
+                <td>Spark Plug</td>
+                <td>
+                    <select>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ======================
+     SALARY + WEEKLY CHART
+======================= -->
+<div class="grid">
+
+    <!-- SALARY SUMMARY -->
+    <div class="card">
+        <h2>Salary Summary</h2>
+        <p>Sep 2025</p>
+
+        <div class="salary-row">
+            <span>Base</span>
+            <span>₹18000</span>
+        </div>
+
+        <div class="salary-row">
+            <span>Bonuses</span>
+            <span>₹2500</span>
+        </div>
+
+        <div class="salary-row">
+            <span>Deductions</span>
+            <span>₹800</span>
+        </div>
+
+        <div class="salary-row salary-total">
+            <span>Total</span>
+            <span>₹19700</span>
+        </div>
+    </div>
+
+    <!-- WEEKLY EARNINGS -->
+    <div class="card">
+        <h2>Weekly Earnings</h2>
+        <div class="chart-container">
+            <canvas id="lineChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- ======================
+     PARTS CHANGED PIE
+======================= -->
+<div class="card">
+    <h2>Parts Changed</h2>
+    <div class="chart-container">
+        <canvas id="pieChart"></canvas>
+    </div>
+</div>
+
+<!-- ======================
+     CHART.JS
+======================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    /* ======================
+       LINE CHART - WEEKLY EARNINGS
+    ======================= */
+    const lineCtx = document.getElementById("lineChart");
+
+    new Chart(lineCtx, {
+        type: "line",
+        data: {
+            labels: ["W1", "W2", "W3", "W4"],
+            datasets: [{
+                label: "Earnings ₹",
+                data: [4500, 5200, 4800, 5300],
+                borderColor: "#2979ff",
+                fill: false,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+    /* ======================
+       PIE CHART - PARTS CHANGED
+    ======================= */
+    const pieCtx = document.getElementById("pieChart");
+
+    new Chart(pieCtx, {
+        type: "pie",
+        data: {
+            labels: ["Brake Pad", "Engine Oil", "Spark Plug", "Chain"],
+            datasets: [{
+                data: [8, 6, 3, 5],
+                backgroundColor: ["#4f6bed", "#2ecc71", "#f39c12", "#e74c3c"]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+</body>
+</html>

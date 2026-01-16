@@ -1,0 +1,201 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+}
+
+
+/* LEFT COLUMN (profile box)
+   - Using fixed flex-basis instead of width:100% avoids overflow
+   - overflow: hidden prevents children from visually escaping rounded corners
+*/
+.left {
+  flex: 0 0 48%;        /* don't grow; basis 48% of container */
+  min-width: 300px;     /* prevents becoming too narrow */
+  border-radius: 8px;
+  color: #111;
+  padding: 28px;
+  overflow: hidden;     /* prevents child elements from overflowing corners */
+  box-shadow: 8px 18px 25px rgba(0,0,0,0.06);
+
+ 
+}
+
+/* SMALLER profile title */
+.profile-text{
+  font-size: 38px;
+  margin-bottom: 12px;
+  text-align: center;
+  margin-bottom: 5px;
+  margin-top: 0px;
+  font-family: one;
+  font-weight: 500;
+}
+
+/* profile images row */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+
+  margin-bottom: 25px;   /* reduced so text doesn't get pushed too far down */
+}
+
+/* circular image */
+.profile-image {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  /* box-shadow: 0 8px 20px rgba(0,0,0,0.15); */
+  /* box-shadow: 2px 12px 20px rgba(0,0,0,0.06); */
+
+  /* background: conic-gradient(#ff5f3d 0deg 270deg, #dcdcf9 270deg 360deg); */
+
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* Outer ring container */
+.profile-ring {
+  width: 165px;        /* slightly larger than image */
+  height: 165px;
+  border-radius: 50%;
+  background: conic-gradient( #dcdcf9  270deg 0deg, #ff5f3d 270deg 360deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+.profile-ring-2 {
+  width: 165px;        /* slightly larger than image */
+  height: 165px;
+  border-radius: 50%;
+  background: conic-gradient(#ff5f3d 0deg 90deg, #dcdcf9 0deg 270deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+
+
+
+/* information block
+   - smaller left padding (no need to push too far) and slight negative margin to move up
+*/
+.information {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 14px;   /* space from left edge */
+  margin-top: -4px;     /* lift it a bit so it sits closer to images */
+}
+
+.information .info {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #111;
+  font-family: one;
+}
+
+
+
+
+
+
+
+
+
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+        button.logout {
+            padding: 8px 15px;
+            border: none;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* CARD COMMON STYLE */
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #fafafa;
+        }
+
+        select {
+            padding: 6px;
+        }
+
+        /* GRID LAYOUT */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        /* SALARY TEXT */
+        .salary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        .salary-total {
+            font-weight: bold;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+
+        /* CHART CANVAS CENTER */
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }

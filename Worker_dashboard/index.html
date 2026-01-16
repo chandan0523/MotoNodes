@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Dashboard</title>
+
+    <!-- ======================
+         BASIC STYLES
+    ======================= -->
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6fa;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        button.logout {
+            padding: 8px 15px;
+            border: none;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* CARD COMMON STYLE */
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #fafafa;
+        }
+
+        select {
+            padding: 6px;
+        }
+
+        /* GRID LAYOUT */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        /* SALARY TEXT */
+        .salary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        .salary-total {
+            font-weight: bold;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+
+        /* CHART CANVAS CENTER */
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ======================
+     HEADER
+======================= -->
+<header>
+    <h1>Worker Dashboard</h1>
+    <button class="logout">Logout</button>
+</header>
+
+<!-- ======================
+     ASSIGNED JOBS
+======================= -->
+<div class="card">
+    <h2>Assigned Jobs</h2>
+    <p>Update job status as you progress</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Job ID</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Part</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>J-100</td>
+                <td>Arjun</td>
+                <td>Honda Shine</td>
+                <td>Brake Pad</td>
+                <td>
+                    <select>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>J-101</td>
+                <td>Meera</td>
+                <td>TVS Apache</td>
+                <td>Engine Oil</td>
+                <td>
+                    <select>
+                        <option>In Progress</option>
+                        <option>Pending</option>
+                        <option>Completed</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>J-102</td>
+                <td>Kabir</td>
+                <td>Yamaha FZ</td>
+                <td>Spark Plug</td>
+                <td>
+                    <select>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ======================
+     SALARY + WEEKLY CHART
+======================= -->
+<div class="grid">
+
+    <!-- SALARY SUMMARY -->
+    <div class="card">
+        <h2>Salary Summary</h2>
+        <p>Sep 2025</p>
+
+        <div class="salary-row">
+            <span>Base</span>
+            <span>₹18000</span>
+        </div>
+
+        <div class="salary-row">
+            <span>Bonuses</span>
+            <span>₹2500</span>
+        </div>
+
+        <div class="salary-row">
+            <span>Deductions</span>
+            <span>₹800</span>
+        </div>
+
+        <div class="salary-row salary-total">
+            <span>Total</span>
+            <span>₹19700</span>
+        </div>
+    </div>
+
+    <!-- WEEKLY EARNINGS -->
+    <div class="card">
+        <h2>Weekly Earnings</h2>
+        <div class="chart-container">
+            <canvas id="lineChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- ======================
+     PARTS CHANGED PIE
+======================= -->
+<div class="card">
+    <h2>Parts Changed</h2>
+    <div class="chart-container">
+        <canvas id="pieChart"></canvas>
+    </div>
+</div>
+
+<!-- ======================
+     CHART.JS
+======================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    /* ======================
+       LINE CHART - WEEKLY EARNINGS
+    ======================= */
+    const lineCtx = document.getElementById("lineChart");
+
+    new Chart(lineCtx, {
+        type: "line",
+        data: {
+            labels: ["W1", "W2", "W3", "W4"],
+            datasets: [{
+                label: "Earnings ₹",
+                data: [4500, 5200, 4800, 5300],
+                borderColor: "#2979ff",
+                fill: false,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+    /* ======================
+       PIE CHART - PARTS CHANGED
+    ======================= */
+    const pieCtx = document.getElementById("pieChart");
+
+    new Chart(pieCtx, {
+        type: "pie",
+        data: {
+            labels: ["Brake Pad", "Engine Oil", "Spark Plug", "Chain"],
+            datasets: [{
+                data: [8, 6, 3, 5],
+                backgroundColor: ["#4f6bed", "#2ecc71", "#f39c12", "#e74c3c"]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+</body>
+</html>
